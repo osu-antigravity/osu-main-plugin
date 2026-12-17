@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "osu-main-plugin",
+  "displayName": "The Ohio State University Antigravity support",
+  "version": "1.0.0",
+  "description": "This is the core OSU Antigravity plugin.",
+  "logo": "favicon.png"
+}

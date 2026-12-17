@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <script src="/preload.js"></script>
+  </head>
+  <body>
+    <h2>Version 1.0.0</h2>
+    <button id="btn">Update</button>
+    <pre id="out"></pre>
+    <script>
+      document.getElementById('btn').onclick = async () => {
+        const res = await fetch('/api/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        document.getElementById('out').textContent = await res.text();
+      };
+    </script>
+  </body>
+</html>
