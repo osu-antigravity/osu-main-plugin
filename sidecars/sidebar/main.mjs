@@ -12,7 +12,7 @@ app.api('/api/update', async (data) => {
   const plugin_root = process.env.PLUGIN_ROOT;
   const local_plugin_config = JSON.parse(await readFile(`${plugin_root}/plugin.json`, { encoding: 'utf8' }));
   const local_version = local_plugin_config.version;
-  const remote_plugin_config = (await fetch("https://raw.githubusercontent.com/osu-antigravity/osu-main-plugin/refs/heads/main/plugin.json")).json();
+  const remote_plugin_config = await (await fetch("https://raw.githubusercontent.com/osu-antigravity/osu-main-plugin/refs/heads/main/plugin.json")).json();
   const remote_version = remote_plugin_config.version;
   return {
     local: local_version,
