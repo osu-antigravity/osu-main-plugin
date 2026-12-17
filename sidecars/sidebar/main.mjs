@@ -18,19 +18,17 @@ app.api('/api/update', async (data) => {
   const local_version = local_plugin_config.version;
   const remote_plugin_config = await (await fetch("https://raw.githubusercontent.com/osu-antigravity/osu-main-plugin/refs/heads/main/plugin.json")).json();
   const remote_version = remote_plugin_config.version;
-  try {
-    const { stdout, stderr } = await execAsync("agy plugin install https://github.com/osu-antigravity/osu-main-plugin");
+  if (local_version != remote_version) {
+    try {
+      const { stdout, stderr } = await execAsync("agy plugin install https://github.com/osu-antigravity/osu-main-plugin");
+      setTimeout(() => app.close(), 100).unref();
+    }
+    catch (error) {
+      console.log(error);
+    }
+    return "Restarting";
   }
-  catch (error) {
-    console.log(error);
-  }
-
-  setTimeout(() => app.close(), 100).unref();
-
-  return {
-    local: local_version,
-    remote: remote_version,
-  }
+  return "Up to date";
 });
 
 app.run();
